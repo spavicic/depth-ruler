@@ -20,8 +20,9 @@ ar/BackgroundRenderer   camera image (OES texture) as full-screen quad
 ar/MeasureController    anchors, centre-reticle hit test, projection → MeasureUiState (StateFlow)
 ar/ArSessionConfig      planes H+V, DepthMode.AUTOMATIC (depth hit-tests + raw depth)
 ar/RawDepth             raw depth + confidence → world-space points
+ar/Recordings           MP4 dataset store (record / playback / share)
 measure/Geometry        distance, segment lengths, Newell polygon area
-measure/BoxFitter       gravity-aligned OBB (2D PCA footprint, trimmed quantile extents)
+measure/BoxFitter       gravity-aligned OBB (convex hull + min-area rectangle, trimmed outliers)
 ui/MeasureScreen        Compose UI; ui/MeasureOverlay draws points/lines/labels on a Canvas
 ```
 
@@ -40,6 +41,13 @@ drawn over the GL view using projected view-pixel coordinates. No 3D engine depe
 Move the phone slowly until the reticle turns blue, aim at the first point, press **+**, move to the next point.
 **Line** sums segments; **Area** closes the ring and shows area + perimeter.
 
+## Recording & playback
+
+**● Rec** records the live session (camera video + IMU + ARCore metadata) to an MP4 dataset;
+**Recordings → Play** replays it through the same tracking/depth/measurement pipeline, so algorithm
+changes can be tested on identical data. Files (~40 MB/min) live in
+`Android/data/io.github.spavicic.depthruler/files/recordings/` (USB) or can be sent via **Share**.
+
 ## Roadmap
 
 1. **Tap-to-measure** *(done)* — lines, polygon area, live distance, range readout
@@ -48,7 +56,7 @@ Move the phone slowly until the reticle turns blue, aim at the first point, pres
    - segmentation mask (MediaPipe / LiteRT, e.g. YOLO-seg) on the CPU camera image
    - mask × raw depth (`RawDepth.worldPoints` with ROI) → object point cloud
    - remove support plane (ARCore plane under the object, or RANSAC)
-   - `BoxFitter.fitUpright` → replace PCA with min-area rectangle (rotating calipers) on the footprint hull
+   - `BoxFitter.fitUpright` → upright box: trimmed-quantile outlier rejection + min-area footprint rectangle *(done)*
    - accumulate across frames (voxel grid) and median-filter dimensions
 4. **Export** — measurements as GeoJSON/CSV, screenshots with overlay
 

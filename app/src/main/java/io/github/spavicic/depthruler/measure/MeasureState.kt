@@ -22,6 +22,8 @@ data class MeasureUiState(
     /** Live "rubber band" from the last point to the reticle. */
     val livePoint: ScreenPoint? = null,
     val liveLength: Double? = null,
+    /** Playback dataset reached its end (session keeps the last frame). */
+    val playbackFinished: Boolean = false,
 ) {
     val totalLength: Double get() = segmentLengths.sum()
 }

@@ -11,9 +11,11 @@ import com.google.ar.core.Camera
 import com.google.ar.core.DepthPoint
 import com.google.ar.core.Frame
 import com.google.ar.core.HitResult
+import com.google.ar.core.PlaybackStatus
 import com.google.ar.core.Plane
 import com.google.ar.core.Point
 import com.google.ar.core.Pose
+import com.google.ar.core.RecordingStatus
 import com.google.ar.core.Session
 import com.google.ar.core.TrackingFailureReason
 import com.google.ar.core.TrackingState
@@ -108,6 +110,7 @@ class MeasureController {
             reticleDistance = hit?.distance?.toDouble(),
             livePoint = if (showLive) project(hitWorld!!, viewWidth, viewHeight) else null,
             liveLength = if (showLive) Geometry.distance(world.last(), hitWorld!!) else null,
+            playbackFinished = session.playbackStatus == PlaybackStatus.FINISHED,
         )
     }
 
@@ -142,6 +145,8 @@ class MeasureController {
     }
 
     private fun hintFor(session: Session, camera: Camera, tracking: Boolean): String? {
+        if (session.recordingStatus == RecordingStatus.IO_ERROR) return "Recording failed (I/O error)"
+        if (session.playbackStatus == PlaybackStatus.IO_ERROR) return "Playback failed (I/O error)"
         if (!tracking) {
             return when (camera.trackingFailureReason) {
                 TrackingFailureReason.INSUFFICIENT_LIGHT -> "Too dark – find better lighting"

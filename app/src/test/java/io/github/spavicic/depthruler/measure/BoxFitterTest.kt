@@ -50,6 +50,51 @@ class BoxFitterTest {
     }
 
     @Test
+    fun yawFollowsLongSide() {
+        val box = BoxFitter.fitUpright(syntheticBox(0.40, 0.20, 0.30, 30.0, Vec3.ZERO), trim = 0.0)!!
+        // Yaw is defined modulo pi (a box has no front/back).
+        val d = Math.floorMod(Math.round(Math.toDegrees(box.yawRad) * 1e6), 180_000_000L) / 1e6
+        assertEquals(30.0, d, 1e-4)
+    }
+
+    /**
+     * Uneven coverage: a sparse grid over the whole box plus a dense cluster near one corner
+     * (e.g. one face much better covered by depth). PCA alone tilts towards the cluster and
+     * inflates the footprint; the min-area rectangle of the hull does not.
+     */
+    @Test
+    fun minAreaRectIsRobustToUnevenDensity() {
+        val l = 0.40
+        val w = 0.20
+        val yaw = Math.toRadians(25.0)
+        val c = cos(yaw)
+        val s = sin(yaw)
+        fun world(u: Double, v: Double, y: Double) = Vec3(u * c - v * s, y, u * s + v * c)
+
+        val pts = ArrayList(syntheticBox(l, w, 0.30, 25.0, Vec3.ZERO, n = 5))
+        for (i in 0 until 400) {
+            val t = i / 399.0
+            pts += world(t * l / 2, -w / 2, 0.15)          // half of one long edge
+            pts += world(l / 2, -w / 2 + t * w / 2, 0.15)  // half of the adjacent short edge
+        }
+        val box = BoxFitter.fitUpright(pts, trim = 0.0)!!
+        assertEquals(l, box.length, 1e-6)
+        assertEquals(w, box.width, 1e-6)
+        assertEquals(0.30, box.height, 1e-6)
+    }
+
+    @Test
+    fun hullAndRectOfSquare() {
+        val square = listOf(P2(0.0, 0.0), P2(1.0, 0.0), P2(1.0, 1.0), P2(0.0, 1.0), P2(0.5, 0.5), P2(0.5, 0.0))
+        val hull = BoxFitter.convexHull(square)
+        assertEquals(4, hull.size)
+        val r = BoxFitter.minAreaRect(hull)
+        assertEquals(1.0, r.along * r.across, 1e-12)
+        assertEquals(0.5, r.ca, 1e-12)
+        assertEquals(0.5, r.cb, 1e-12)
+    }
+
+    @Test
     fun tooFewPoints() {
         assertNull(BoxFitter.fitUpright(List(5) { Vec3.ZERO }))
     }

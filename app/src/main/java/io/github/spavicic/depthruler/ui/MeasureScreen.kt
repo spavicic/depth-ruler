@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import io.github.spavicic.depthruler.ar.SessionUi
 import io.github.spavicic.depthruler.measure.Format
 import io.github.spavicic.depthruler.measure.MeasureMode
 import io.github.spavicic.depthruler.measure.MeasureUiState
@@ -42,6 +43,8 @@ fun MeasureScreen(
     surfaceView: GLSurfaceView,
     state: MeasureUiState,
     fatalMessage: String?,
+    sessionUi: SessionUi,
+    sessionActions: SessionActions,
     onAddPoint: () -> Unit,
     onUndo: () -> Unit,
     onClear: () -> Unit,
@@ -68,12 +71,16 @@ fun MeasureScreen(
 
         BottomBar(
             state = state,
+            sessionUi = sessionUi,
+            sessionActions = sessionActions,
             onAddPoint = onAddPoint,
             onUndo = onUndo,
             onClear = onClear,
             onModeChange = onModeChange,
             modifier = Modifier.align(Alignment.BottomCenter),
         )
+
+        RecordingsDialog(sessionUi, sessionActions)
     }
 }
 
@@ -112,6 +119,8 @@ private fun TopBar(state: MeasureUiState, modifier: Modifier) {
 @Composable
 private fun BottomBar(
     state: MeasureUiState,
+    sessionUi: SessionUi,
+    sessionActions: SessionActions,
     onAddPoint: () -> Unit,
     onUndo: () -> Unit,
     onClear: () -> Unit,
@@ -122,6 +131,7 @@ private fun BottomBar(
         modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        SessionBar(sessionUi, state.playbackFinished, sessionActions, Modifier.padding(bottom = 10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ModeButton("Line", state.mode == MeasureMode.LINE) { onModeChange(MeasureMode.LINE) }
             ModeButton("Area", state.mode == MeasureMode.AREA) { onModeChange(MeasureMode.AREA) }
