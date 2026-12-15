@@ -64,3 +64,7 @@ scale reference (ArUco marker) or a LiDAR/ToF device.
 - Raw Depth: https://developers.google.com/ar/develop/java/depth/raw-depth
 - Hit testing: https://developers.google.com/ar/develop/java/hit-test/developer-guide
 - SceneView (Compose 3D/AR, if 3D rendering is needed later): https://github.com/sceneview/sceneview
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).
