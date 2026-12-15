@@ -19,6 +19,17 @@ android {
         versionName = "0.1.0"
     }
 
+    signingConfigs {
+        // Committed debug key (not secret) so every CI build has the same signature
+        // and new APKs install as updates over older ones.
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
