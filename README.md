@@ -48,6 +48,11 @@ Move the phone slowly until the reticle turns blue, aim at the first point, pres
 changes can be tested on identical data. Files (~40 MB/min) live in
 `Android/data/io.github.spavicic.depthruler/files/recordings/` (USB) or can be sent via **Share**.
 
+## Offline evaluation
+
+`tools/objectron_eval/` runs the same box-fit algorithm on Google's Objectron AR sessions and
+reports L/W/H errors against annotated 3D boxes. See its README.
+
 ## Roadmap
 
 1. **Tap-to-measure** *(done)* — lines, polygon area, live distance, range readout

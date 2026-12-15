@@ -13,3 +13,8 @@
 *.keystore
 *.jks
 !app/debug.keystore
+.objectron_cache/
+objectron_results.csv
+__pycache__/
+.venv/
+.pytest_cache/
