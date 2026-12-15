@@ -67,7 +67,7 @@ scale reference (ArUco marker) or a LiDAR/ToF device.
 
 ## Install
 
-Latest APK: https://github.com/spavicic/depth-ruler/releases/latest/download/depth-ruler.apk
+Latest APK: https://github.com/spavicic/depth-ruler/releases/download/latest-debug/depth-ruler.apk
 
 ## License
 
