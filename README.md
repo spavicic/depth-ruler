@@ -65,6 +65,10 @@ scale reference (ArUco marker) or a LiDAR/ToF device.
 - Hit testing: https://developers.google.com/ar/develop/java/hit-test/developer-guide
 - SceneView (Compose 3D/AR, if 3D rendering is needed later): https://github.com/sceneview/sceneview
 
+## Install
+
+Latest APK: https://github.com/spavicic/depth-ruler/releases/latest/download/depth-ruler.apk
+
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
